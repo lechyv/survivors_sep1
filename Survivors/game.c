@@ -878,11 +878,11 @@ void Game_Update(void)
 			}
 		}
 		//DEBUG: N skips swarm 1 and starts swarm 2 straight away
-		if (CP_Input_KeyTriggered(KEY_N) && currentSwarm == 1)
+		if (CP_Input_KeyTriggered(KEY_SLASH) && currentSwarm == 1)
 		{
 			Wave_Init();                //cancels the swarm 1 -> 2 break if it is already running
 			Game_Start_Next_Swarm();    //sets currentSwarm = 2, resets swarmTimer and calls Swarm_Init for stage 2
-		}
+		}	
 		if (CP_Input_KeyTriggered(KEY_PERIOD))
 		{
 			Coins_Add(100);   //DEBUG: gain 100 coins instantly
