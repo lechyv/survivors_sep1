@@ -1,4 +1,8 @@
 #pragma once
+/*
+ * File:    mainmenu.h
+ * Author:  Wee Jie
+ */
 #include "cprocessing.h"   // NEW: needed for CP_Color
 
 void Main_Menu_Init(void);

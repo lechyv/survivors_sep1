@@ -1,3 +1,7 @@
+/*
+ * File:    gameover.c
+ * Author:  Wee Jie
+ */
 #include <stdio.h>          
 #include "cprocessing.h"
 #include "gameover.h"

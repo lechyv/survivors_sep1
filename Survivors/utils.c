@@ -1,5 +1,7 @@
-
-
+/*
+ * File:    utils.c
+ * Author:  Wee Jie
+ */
 #include <math.h>
 #include "cprocessing.h"
 #include "utils.h"

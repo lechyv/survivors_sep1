@@ -1,3 +1,7 @@
+/*
+ * File:    shop.c
+ * Authors: Elvis
+ */
 #include <stdio.h>          // snprintf
 #include <math.h>           // cosf, sinf
 #include <stddef.h>         // NULL (for the drone pictures)

@@ -1,4 +1,8 @@
 #pragma once
+/*
+ * File:    wave.h
+ * Author:  Elvis
+ */
 /* when a swarm timer runs out, leftover enemies are cleared.
 player gets a short break to pick coins up from the ground.
 a message shows that swarm is over and counts down to the next swarm.

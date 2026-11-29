@@ -1,4 +1,8 @@
 #pragma once
+/*
+ * File:    diff.h
+ * Author:  Elvis
+ */
 //Diff: player picks easy/medium/hard on main menu
 //Easy: 0.75x
 //Medium: 1x

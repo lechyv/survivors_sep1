@@ -1,3 +1,7 @@
+/*
+ * File:    pause.c
+ * Author:  Wee Jie
+ */
 #include "cprocessing.h"
 #include "pause.h"
 #include "mainmenu.h"  

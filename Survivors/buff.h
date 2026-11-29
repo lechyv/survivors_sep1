@@ -1,5 +1,9 @@
 #pragma once
 /*
+ * File:    buff.h
+ * Author:  Elvis
+ */
+/*
 passive damage buff: every 10 enemies the player kills, all drone damage goes up by 10%.
 each buff is 10% of the CURRENT damage ex(100 -> 110 -> 121 -> 133.1)
 Kills and buffs carry over from swarm 1 to swarm 2 and the boss fight.

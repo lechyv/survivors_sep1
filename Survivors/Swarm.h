@@ -1,4 +1,8 @@
 #pragma once
+/*
+ * File:    Swarm.h
+ * Author:  Javier, Brandon
+ */
 #include "cprocessing.h"
 
 /* difficulty: 1 = easy, 2 = medium, 3 = hard

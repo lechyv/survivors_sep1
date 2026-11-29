@@ -1,3 +1,7 @@
+/*
+ * File:    boss.c
+ * Author:  Brandon
+ */
 #include "cprocessing.h"
 #include "boss.h"
 #include "game.h"

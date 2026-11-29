@@ -1,3 +1,7 @@
+/*
+ * File:    hud.c
+ * Author:  Wee Jie
+ */
 #include <stdio.h>          
 #include "cprocessing.h"
 #include "hud.h"
