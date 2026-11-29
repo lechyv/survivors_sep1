@@ -14,7 +14,7 @@
 #define CREDITS_LINE_GAP     34.0f   // space between names
 #define CREDITS_SECTION_GAP  60.0f   // space before the next heading
 
- // TODO: replace with everyone's full names
+
 static const char* teamMembers[] =
 {
 	"Lee Cheng Yu, Elvis",
@@ -23,7 +23,7 @@ static const char* teamMembers[] =
 	"Javier Wong Kong Wei"
 };
 
-// TODO: replace with your instructors' names
+
 static const char* instructors[] =
 {
 	"Gerald Wong Han Feng",

@@ -1,4 +1,10 @@
 #pragma once
+/*
+ * File:    splash.h
+ * Author:  Wee Jie
+ * Brief:   Startup splash: DigiPen logo + copyright, then the team logo.
+ *          Each screen stays for at least 2 seconds before it can be skipped.
+ */
 #include "cprocessing.h"
 
 // Copyright line required on the splash and credits screens (\xC2\xA9 is the (c) symbol)
