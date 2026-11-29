@@ -113,7 +113,7 @@ void HUD_Draw(float playerHealth, float playerMaxHealth, int coins,
 }
 
 //Function to draw the boss health bar at the top centre of the screen - Brandon
-void HUD_Draw_Boss_Health_Bar(float bossHealth)
+void HUD_Draw_Boss_Health_Bar(float currentBossHealth)
 {
 	float width = 500.0f;	//Width of the health bar in pixels
 	float height = 20.0f;	//Height of the health bar in pixels
@@ -142,7 +142,7 @@ void HUD_Draw_Boss_Health_Bar(float bossHealth)
 	CP_Graphics_DrawRect(x, y, width * health_percent, height);	//Draws the red bar, shortened according to the boss's remaining health
 
 	char text[64];	//Stores the text shown above the bar
-	snprintf(text, sizeof(text), "FINAL BOSS %d / %d", (int)bossHealth, (int)boss_health_max);	//Writes the boss's current and maximum health into the text
+	snprintf(text, sizeof(text), "FINAL BOSS %d / %d", (int)currentBossHealth, (int)boss_health_max);	//Writes the boss's current and maximum health into the text
 
 	CP_Settings_Fill(CP_Color_Create(255, 255, 255, 255));	//Sets the text colour to white
 	CP_Settings_TextSize(18.0f);	//Sets the text size to 18

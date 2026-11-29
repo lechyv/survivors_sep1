@@ -158,12 +158,12 @@ void Splash_Exit(void)
 	// the splash only runs once, so its pictures can be freed now
 	if (digipenLogo != NULL)
 	{
-		CP_Image_Free(&digipenLogo);
+		CP_Image_Free(digipenLogo);
 		digipenLogo = NULL;
 	}
 	if (teamLogo != NULL)
 	{
-		CP_Image_Free(&teamLogo);
+		CP_Image_Free(teamLogo);
 		teamLogo = NULL;
 	}
 }

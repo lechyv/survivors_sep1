@@ -42,7 +42,7 @@ void Coins_Init(void)
 	coinCount = 0;
 
 	if (!coinFontLoaded) {
-		coinFont = CP_Font_Load("assets/PressStart2P-Regular.ttf"); //to be edited by WeeJie for coinFont
+		coinFont = CP_Font_Load("Assets/press-start.ttf"); //to be edited by WeeJie for coinFont
 		coinFontLoaded = 1;
 	}
 

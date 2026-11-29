@@ -128,7 +128,7 @@ void Credits_Exit(void)
 {
 	if (creditsLogo != NULL)
 	{
-		CP_Image_Free(&creditsLogo);
+		CP_Image_Free(creditsLogo);
 		creditsLogo = NULL;
 	}
 }
