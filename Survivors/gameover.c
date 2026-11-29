@@ -9,6 +9,7 @@
 #include "mainmenu.h"       
 #include "utils.h"        
 #include "buff.h"
+#include "confirm.h"        // "are you sure?" window before restart / main menu / exit
 
 static int isGameOver = 0;   // 1 = player is dead, 0 = still playing
 
@@ -25,12 +26,6 @@ void GameOver_Start(void)
 int GameOver_IsActive(void)
 {
 	return isGameOver;
-}
-
-static void Restart(void)
-{
-	// "Forced" because we are already in the game state and want to run Game_Init again
-	CP_Engine_SetNextGameStateForced(Game_Init, Game_Update, Game_Exit);
 }
 
 void GameOver_Draw(int coins, float timeSurvived)
@@ -51,22 +46,23 @@ void GameOver_Draw(int coins, float timeSurvived)
 	float mouseX = CP_Input_GetMouseX();
 	float mouseY = CP_Input_GetMouseY();
 
-	// ----- keyboard and button clicks -----
-	if (CP_Input_KeyTriggered(KEY_R) ||
-		IsAreaClicked(centerX, restartY, 300.0f, 60.0f, mouseX, mouseY) == 1)
+	// ----- keyboard and button clicks: each one asks first (ignored while the window is open) -----
+	// The Q key is handled in game.c
+	if (Confirm_IsOpen() == 0)
 	{
-		Restart();
-		return;
-	}
-	if (IsAreaClicked(centerX, menuY, 300.0f, 60.0f, mouseX, mouseY) == 1)
-	{
-		CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
-		return;
-	}
-	if (IsAreaClicked(centerX, exitY, 300.0f, 60.0f, mouseX, mouseY) == 1)
-	{
-		CP_Engine_Terminate();
-		return;
+		if (CP_Input_KeyTriggered(KEY_R) ||
+			IsAreaClicked(centerX, restartY, 300.0f, 60.0f, mouseX, mouseY) == 1)
+		{
+			Confirm_Ask("RESTART THE GAME?", "A NEW RUN WILL START FROM SWARM 1.", CONFIRM_RESTART);
+		}
+		else if (IsAreaClicked(centerX, menuY, 300.0f, 60.0f, mouseX, mouseY) == 1)
+		{
+			Confirm_Ask("RETURN TO MAIN MENU?", "YOUR RESULTS WILL BE LOST.", CONFIRM_MAIN_MENU);
+		}
+		else if (IsAreaClicked(centerX, exitY, 300.0f, 60.0f, mouseX, mouseY) == 1)
+		{
+			Confirm_Ask("EXIT THE GAME?", "THE GAME WILL CLOSE.", CONFIRM_EXIT);
+		}
 	}
 
 	// ----- dark red see-through layer over the whole game -----
@@ -95,7 +91,7 @@ void GameOver_Draw(int coins, float timeSurvived)
 	snprintf(text, sizeof(text), "TIME SURVIVED: %d:%02d", minutes, seconds);
 	CP_Font_DrawText(text, centerX, height * 0.41f);
 
-	snprintf(text, sizeof(text), "ENEMIES KILLED: %d", Buff_GetKills()); 
+	snprintf(text, sizeof(text), "ENEMIES KILLED: %d", Buff_GetKills());
 	CP_Font_DrawText(text, centerX, height * 0.47f);
 
 	// ----- buttons -----

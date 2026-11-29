@@ -107,7 +107,9 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClCompile Include="boss.c" />
     <ClCompile Include="buff.c" />
     <ClCompile Include="coindrop.c" />
+    <ClCompile Include="confirm.c" />
     <ClCompile Include="Controls.c" />
+    <ClCompile Include="credits.c" />
     <ClCompile Include="diff.c" />
     <ClCompile Include="game.c" />
     <ClCompile Include="gameover.c" />
@@ -116,6 +118,7 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClCompile Include="mainmenu.c" />
     <ClCompile Include="pause.c" />
     <ClCompile Include="shop.c" />
+    <ClCompile Include="splash.c" />
     <ClCompile Include="Swarm.c" />
     <ClCompile Include="utils.c" />
     <ClCompile Include="wave.c" />
@@ -125,7 +128,9 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClInclude Include="boss.h" />
     <ClInclude Include="buff.h" />
     <ClInclude Include="coin-drop.h" />
+    <ClInclude Include="confirm.h" />
     <ClInclude Include="Controls.h" />
+    <ClInclude Include="credits.h" />
     <ClInclude Include="diff.h" />
     <ClInclude Include="game.h" />
     <ClInclude Include="gameover.h" />
@@ -133,6 +138,7 @@ xcopy "$(SolutionDir)Extern\CProcessing\lib\x64\fmod.dll" "$(OutDir)" /s /r /y /
     <ClInclude Include="mainmenu.h" />
     <ClInclude Include="pause.h" />
     <ClInclude Include="shop.h" />
+    <ClInclude Include="splash.h" />
     <ClInclude Include="Swarm.h" />
     <ClInclude Include="utils.h" />
     <ClInclude Include="wave.h" />

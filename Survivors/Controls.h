@@ -9,3 +9,7 @@
 void Controls_Init(void);
 void Controls_Update(void);
 void Controls_Exit(void);
+
+//1 = controls screen was opened from the main menu (goes back to the menu), 0 = opened after picking a difficulty (starts the game)
+extern int controlsFromMenu;
+

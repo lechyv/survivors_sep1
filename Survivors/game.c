@@ -18,6 +18,7 @@
 #include "buff.h"
 #include "win.h"
 #include <stddef.h>
+#include "confirm.h"
 
 	//Audio
 	CP_Sound shootSound = NULL;
@@ -843,19 +844,21 @@
 	}
 	shootSoundTimer = 0.0f;
 	explosionSoundTimer = 0.0f;
+	Confirm_Close();
 }
 
 void Game_Update(void)
 {
-	if (GameOver_IsActive() == 0 && Shop_IsOpen() == 0 && win_active() == 0) //shop: ESC closes the shop instead of pausing while it is open
+	if (GameOver_IsActive() == 0 && Shop_IsOpen() == 0 && win_active() == 0 && Confirm_IsOpen() == 0)
 	{
 		Pause_HandleInput();
 	}
 	//shop: B opens / closes the shop, not while paused or dead (added by Elvis)
-	if (GameOver_IsActive() == 0 && Pause_IsPaused() == 0 && win_active() == 0)
+	if (GameOver_IsActive() == 0 && Pause_IsPaused() == 0 && win_active() == 0 && Confirm_IsOpen() == 0)
 	{
 		Shop_HandleInput();
 	}
+
 
 		CP_Graphics_ClearBackground(CP_Color_Create(45, 20, 75, 255));
 
@@ -977,11 +980,14 @@ void Game_Update(void)
 		win_draw(coinCount, runTime);
 
 		
-		if (CP_Input_KeyTriggered(KEY_Q) && GameOver_IsActive() == 1)
+		if (CP_Input_KeyTriggered(KEY_Q) && GameOver_IsActive() == 1 && Confirm_IsOpen() == 0)
 		{
-			CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
+			Confirm_Ask("RETURN TO MAIN MENU?", "YOUR RESULTS WILL BE LOST.", CONFIRM_MAIN_MENU);
 		}
+
+		Confirm_Draw();   //last, so the window covers everything
 	}
+
 
 
 

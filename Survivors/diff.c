@@ -115,8 +115,10 @@ void Diff_Select_Update(void)
 		if (IsAreaClicked(buttonX, buttonY, DIFF_BUTTON_WIDTH, DIFF_BUTTON_HEIGHT, mouseX, mouseY) == 1)
 		{
 			menuDifficulty = level;
+			controlsFromMenu = 0;   //controls screen continues to the game (not back to the menu) - Wee Jie
 			CP_Engine_SetNextGameState(Controls_Init, Controls_Update, Controls_Exit);
 		}
+
 		level += 1;
 	}
 		//ESC goes back to main menu

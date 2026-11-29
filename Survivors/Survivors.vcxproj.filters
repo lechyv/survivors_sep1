@@ -63,6 +63,15 @@
     <ClCompile Include="Controls.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="confirm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="splash.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="credits.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Swarm.h">
@@ -108,6 +117,15 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Controls.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="splash.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="credits.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="confirm.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
