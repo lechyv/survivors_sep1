@@ -885,7 +885,7 @@ void Game_Update(void)
 			}
 		}
 		//DEBUG: N skips to the next stage (swarm 1 -> swarm 2 -> boss)
-		if (CP_Input_KeyTriggered(KEY_N) && currentSwarm <= 2)
+		if (CP_Input_KeyTriggered(KEY_SLASH) && currentSwarm <= 2)
 		{
 			Wave_Init();                //cancels the swarm break if it is already running
 			Game_Start_Next_Swarm();    //swarm 1 -> 2, or swarm 2 -> boss fight
