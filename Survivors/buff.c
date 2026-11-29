@@ -47,8 +47,6 @@ int Buff_GetKillsToNextBuff(void) {
 void Buff_Draw(void)
 {
 	char text[64];
-	int percent = (int)((buffMultiplier - 1.0f) * 100.0f + 0.5f);
-	int killsToNext = BUFF_KILLS_PER_BUFF - (buffKills % BUFF_KILLS_PER_BUFF);
 
 	CP_Settings_NoStroke();
 	CP_Settings_Fill(CP_Color_Create(255, 120, 60, 255));

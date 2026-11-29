@@ -687,8 +687,8 @@
 	//Function to update the camera position to follow the player - Brandon
 	void camera_update(void)
 	{
-		float window_width = CP_System_GetWindowWidth();	//Gets the width of the game window
-		float window_height = CP_System_GetWindowHeight();	//Gets the height of the game window
+		float window_width = (float)CP_System_GetWindowWidth();	//Gets the width of the game window
+		float window_height = (float)CP_System_GetWindowHeight();	//Gets the height of the game window
 
 		cameraX = playerX - window_width / 2.0f;	//Centers the camera horizontally on the player
 		cameraY = playerY - window_height / 2.0f;	//Centers the camera vertically on the player
