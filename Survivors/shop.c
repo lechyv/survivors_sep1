@@ -1,6 +1,6 @@
 /*
  * File:    shop.c
- * Authors: Elvis
+ * Authors: Elvis, Wee Jie
  */
 #include <stdio.h>          // snprintf
 #include <math.h>           // cosf, sinf
