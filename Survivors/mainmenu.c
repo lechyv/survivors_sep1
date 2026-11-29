@@ -109,7 +109,7 @@ void Main_Menu_Update(void)
 		CP_Color_Create(200, 140, 20, 255), CP_Color_Create(235, 175, 50, 255));
 	menu_draw_button(centerX, creditsY, 300.0f, 60.0f, "CREDITS",
 		CP_Color_Create(110, 70, 200, 255), CP_Color_Create(150, 110, 230, 255));
-	menu_draw_button(centerX, exitY, 300.0f, 60.0f, "EXIT",
+	menu_draw_button(centerX, exitY, 300.0f, 60.0f, "QUIT",
 		CP_Color_Create(190, 50, 50, 255), CP_Color_Create(230, 80, 80, 255));
 
 	// Instructions for controls
