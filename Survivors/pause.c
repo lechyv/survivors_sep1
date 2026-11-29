@@ -6,6 +6,7 @@
 #include "pause.h"
 #include "mainmenu.h"  
 #include "utils.h"      // for IsAreaClicked
+#include "confirm.h"    // "are you sure?" window before going to the main menu
 
 static int isPaused = 0;   // 1 = paused, 0 = playing
 
@@ -48,27 +49,29 @@ void Pause_Draw(void)
 
 	float resumeY = height * 0.45f;
 	float menuY = height * 0.57f;
-	float exitY = height * 0.69f;
 
 	float mouseX = CP_Input_GetMouseX();
 	float mouseY = CP_Input_GetMouseY();
 
-	// ----- button clicks -----
-	if (IsAreaClicked(centerX, resumeY, 300.0f, 60.0f, mouseX, mouseY) == 1)
+	// ----- button clicks (ignored while the confirm window is open) -----
+	if (Confirm_IsOpen() == 0)
 	{
-		isPaused = 0;
-		return;
-	}
-	if (IsAreaClicked(centerX, menuY, 300.0f, 60.0f, mouseX, mouseY) == 1)
-	{
-		CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
-		return;
+		if (IsAreaClicked(centerX, resumeY, 300.0f, 60.0f, mouseX, mouseY) == 1)
+		{
+			isPaused = 0;
+			return;
+		}
+		if (IsAreaClicked(centerX, menuY, 300.0f, 60.0f, mouseX, mouseY) == 1)
+		{
+			// going to the main menu loses the run, so ask first
+			Confirm_Ask("RETURN TO MAIN MENU?", "YOUR CURRENT RUN WILL BE LOST.", CONFIRM_MAIN_MENU);
+		}
 	}
 
 	// ----- dark see-through layer over the whole game -----
 	CP_Settings_NoStroke(); //Don't throw stroke around the shape
 	CP_Settings_RectMode(CP_POSITION_CORNER); //set Rectangle drawing mode to the corner
-	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 180)); // Set Opacity to 160 so there'll be a see-through layer
+	CP_Settings_Fill(CP_Color_Create(0, 0, 0, 180)); // Opacity 180 so there'll be a see-through layer
 	CP_Graphics_DrawRect(0.0f, 0.0f, width, height);
 
 	// ----- title -----

@@ -9,6 +9,7 @@
 #include "mainmenu.h"
 #include "utils.h"
 #include "buff.h"
+#include "confirm.h"	//"Are you sure?" window before restart / main menu - Wee Jie
 
 static int did_player_win = 0;	//1 once the boss is defeated and the victory screen is showing, otherwise 0
 
@@ -42,23 +43,24 @@ void win_draw(int coins, float timeSurvived)
 	float height = (float)CP_System_GetWindowHeight();	//Window height in pixels
 	float centerX = width / 2.0f;	//Horizontal centre, shared by all text and buttons
 
-	float restartY = height * 0.55f;	//Y-coordinate of the restart button
-	float menuY = height * 0.65f;		//Y-coordinate of the main menu button
+	float restartY = height * 0.60f;	//Y-coordinate of the restart button
+	float menuY = height * 0.72f;		//Y-coordinate of the main menu button
 	float mouseX = CP_Input_GetMouseX();
 	float mouseY = CP_Input_GetMouseY();
 
-	//R key or clicking RESTART: start a new game.
-	if (CP_Input_KeyTriggered(KEY_R) || IsAreaClicked(centerX, restartY, 300.0f, 60.0f, mouseX, mouseY) == 1)
+	//Input is ignored while the confirm window is open - Wee Jie
+	if (Confirm_IsOpen() == 0)
 	{
-		CP_Engine_SetNextGameStateForced(Game_Init, Game_Update, Game_Exit);
-		return;
-	}
-
-	//Q key or clicking MAIN MENU: go back to the main menu
-	if (CP_Input_KeyTriggered(KEY_Q) || IsAreaClicked(centerX, menuY, 300.0f, 60.0f, mouseX, mouseY) == 1)
-	{
-		CP_Engine_SetNextGameState(Main_Menu_Init, Main_Menu_Update, Main_Menu_Exit);
-		return;
+		//R key or clicking RESTART: ask, then start a new game
+		if (CP_Input_KeyTriggered(KEY_R) || IsAreaClicked(centerX, restartY, 300.0f, 60.0f, mouseX, mouseY) == 1)
+		{
+			Confirm_Ask("RESTART THE GAME?", "A NEW RUN WILL START FROM SWARM 1.", CONFIRM_RESTART);
+		}
+		//Q key or clicking MAIN MENU: ask, then go back to the main menu
+		else if (CP_Input_KeyTriggered(KEY_Q) || IsAreaClicked(centerX, menuY, 300.0f, 60.0f, mouseX, mouseY) == 1)
+		{
+			Confirm_Ask("RETURN TO MAIN MENU?", "YOUR RESULTS WILL BE LOST.", CONFIRM_MAIN_MENU);
+		}
 	}
 
 	CP_Settings_NoStroke();
@@ -77,14 +79,15 @@ void win_draw(int coins, float timeSurvived)
 
 	CP_Settings_TextSize(18.0f);
 
+	//Stats sit above the buttons so nothing is covered
 	snprintf(text, sizeof(text), "ENEMIES KILLED: %d", Buff_GetKills());
-	CP_Font_DrawText(text, centerX, height * 0.35f);
+	CP_Font_DrawText(text, centerX, height * 0.37f);
 
 	snprintf(text, sizeof(text), "COINS COLLECTED: %d", coins);
-	CP_Font_DrawText(text, centerX, height * 0.45f);
+	CP_Font_DrawText(text, centerX, height * 0.43f);
 
 	snprintf(text, sizeof(text), "TIME SURVIVED: %d:%02d", minutes, seconds);
-	CP_Font_DrawText(text, centerX, height * 0.55f);
+	CP_Font_DrawText(text, centerX, height * 0.49f);
 
 	menu_draw_button(centerX, restartY, 300.0f, 60.0f, "RESTART", CP_Color_Create(40, 160, 80, 255), CP_Color_Create(70, 200, 110, 255));
 	menu_draw_button(centerX, menuY, 300.0f, 60.0f, "MAIN MENU", CP_Color_Create(110, 70, 200, 255), CP_Color_Create(150, 110, 230, 255));
