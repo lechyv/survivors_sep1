@@ -1,6 +1,6 @@
 /*
  * File:    coindrop.c
- * Authors: Elvis
+ * Authors: Elvis, Wee Jie
  */
 #include <stdio.h> // for printf
 #include "cprocessing.h"
