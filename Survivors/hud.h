@@ -1,5 +1,8 @@
 #pragma once
-
+/*
+ * File:    hud.h
+ * Author:  Wee Jie
+ */
 // Draws the HUD panel in the top-left corner.
 // Call it LAST in Game_Update so it appears on top of everything.
 //   dashCooldownLeft: seconds until dash is ready (0 = ready)

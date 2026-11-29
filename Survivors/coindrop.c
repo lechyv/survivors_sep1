@@ -1,4 +1,7 @@
-//Done by Elvis
+/*
+ * File:    coindrop.c
+ * Authors: Elvis
+ */
 #include <stdio.h> // for printf
 #include "cprocessing.h"
 #include "coin-drop.h"

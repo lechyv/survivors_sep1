@@ -1,5 +1,8 @@
 #pragma once
- 
+/*
+* File:    shop.h
+* Authors: Elvis, Wee Jie
+*/
 
 //drone type (to be used with Shop_BuyDrone)
 #define DRONE_BASIC 0

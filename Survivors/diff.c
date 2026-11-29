@@ -1,3 +1,7 @@
+/*
+ * File:    diff.c
+ * Author:  Elvis
+ */
 #include "cprocessing.h"
 #include "diff.h"
 #include "mainmenu.h"   // menuDifficulty, difficulty_easy/normal/hard, menu_draw_button

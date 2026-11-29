@@ -1,3 +1,7 @@
+/*
+ * File:    mainmenu.c
+ * Author:  Wee Jie
+ */
 #include "cprocessing.h"
 #include "mainmenu.h"
 #include "game.h"

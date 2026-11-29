@@ -1,5 +1,8 @@
 #pragma once
-
+/*
+ * File:    Controls.h
+ * Author:  Elvis
+ */
 //Controls screen (a game state): shown after the player picks a difficulty.
 //ENTER / SPACE / clicking START begins the game. ESC goes back to difficulty select.
 //UI: the whole layout (text, colours, positions) is in Controls_Update in controls.c

@@ -1,3 +1,7 @@
+/*
+ * File:    win.c
+ * Author:  Brandon
+ */
 #include <stdio.h>	//Needed for snprintf
 #include "cprocessing.h"
 #include "win.h"

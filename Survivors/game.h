@@ -1,6 +1,8 @@
-
 #pragma once
-
+/*
+ * File:    game.h
+ * Authors: Brandon, Javier
+ */
 #define world_width 2500.0f
 #define world_height 2500.0f
 

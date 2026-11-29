@@ -1,3 +1,7 @@
+/*
+ * File:    game.c
+ * Authors: Brandon, Elvis, Javier, Wee Jie
+ */
 #include "cprocessing.h"
 #include "mainmenu.h"
 #include "game.h"
@@ -877,11 +881,11 @@ void Game_Update(void)
 				}
 			}
 		}
-		//DEBUG: N skips swarm 1 and starts swarm 2 straight away
-		if (CP_Input_KeyTriggered(KEY_SLASH) && currentSwarm == 1)
+		//DEBUG: N skips to the next stage (swarm 1 -> swarm 2 -> boss)
+		if (CP_Input_KeyTriggered(KEY_N) && currentSwarm <= 2)
 		{
-			Wave_Init();                //cancels the swarm 1 -> 2 break if it is already running
-			Game_Start_Next_Swarm();    //sets currentSwarm = 2, resets swarmTimer and calls Swarm_Init for stage 2
+			Wave_Init();                //cancels the swarm break if it is already running
+			Game_Start_Next_Swarm();    //swarm 1 -> 2, or swarm 2 -> boss fight
 		}	
 		if (CP_Input_KeyTriggered(KEY_PERIOD))
 		{

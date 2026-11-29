@@ -1,5 +1,8 @@
-//Done by Elvis
 #pragma once
+/*
+ * File:    coin-drop.h
+ * Authors: Elvis, Wee Jie
+ */
 /*
 Clears all coin data and resets the coin counter to 0.  Called once in Game_Init
 */

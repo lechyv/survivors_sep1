@@ -1,3 +1,7 @@
+/*
+ * File:    wave.c
+ * Author:  Elvis
+ */
 #include <stdio.h>      // snprintf for the countdown text
 #include "cprocessing.h"
 #include "wave.h"

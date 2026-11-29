@@ -1,3 +1,7 @@
+/*
+ * File:    buff.c
+ * Author:  Elvis
+ */
 #include <stdio.h>
 #include "cprocessing.h"
 #include "buff.h"

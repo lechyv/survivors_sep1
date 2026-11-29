@@ -1,3 +1,7 @@
+/*
+ * File:    Swarm.c
+ * Author:  Javier, Brandon
+ */
 #include <math.h>
 #include "Swarm.h"
 #include "coin-drop.h" //coin-drop function

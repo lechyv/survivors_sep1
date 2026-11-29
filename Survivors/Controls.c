@@ -1,3 +1,7 @@
+/*
+ * File:    Controls.c
+ * Authors: Elvis
+ */
 #include "cprocessing.h"
 #include "controls.h"
 #include "mainmenu.h"   // menu_draw_button

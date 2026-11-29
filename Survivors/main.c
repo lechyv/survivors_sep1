@@ -1,3 +1,7 @@
+/*
+ * File:    main.c
+ * Author:  Wee Jie
+ */
 #include "cprocessing.h"
 #include "mainmenu.h"
 

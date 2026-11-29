@@ -1,3 +1,7 @@
+/*
+ * File:    boss.h
+ * Author:  Brandon
+ */
 #pragma once
 #include "cprocessing.h"
 
